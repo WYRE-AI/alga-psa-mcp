@@ -21,7 +21,7 @@ it('release.yml builds and scans an image on every push to main', () => {
   const workflow = read('.github/workflows/release.yml');
   expect(workflow).toMatch(/^on:\n {2}push:\n {4}branches: \[main\]\n/m);
   expect(workflow).toContain(
-    'WYRE-AI/reusable-workflows/.github/workflows/mcp-server-release.yml@508ef4ddcd19285d108423a27f44078a15451575',
+    'WYRE-AI/reusable-workflows/.github/workflows/mcp-server-release.yml@4c8ca0362e784d01f7ad262ecd09132f8484f0e1',
   );
   expect(workflow).toContain('fail-on-severity: HIGH,CRITICAL');
 });
