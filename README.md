@@ -348,3 +348,31 @@ fills in.
 Apache-2.0; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 No Alga implementation code is included. Alga PSA is a trademark of Nine Minds.
 This project is not affiliated with Nine Minds.
+
+## Verifying the image
+
+Release images on `ghcr.io/wyre-ai/alga-psa-mcp` are signed with
+[cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing (Sigstore,
+GitHub OIDC) by the shared
+[release workflow](https://github.com/WYRE-AI/reusable-workflows#verifying-the-image).
+Releases published before signing was turned on are not signed.
+
+**cosign v3 or later is required.** Images are signed with cosign v3, which uses
+the new Sigstore bundle format; cosign v2 does not find the signature.
+
+Resolve the tag to a digest, then verify the digest:
+
+```bash
+IMAGE=ghcr.io/wyre-ai/alga-psa-mcp
+DIGEST=$(docker buildx imagetools inspect "$IMAGE:latest" --format '{{json .Manifest.Digest}}' | tr -d '"')
+
+cosign verify "$IMAGE@$DIGEST" \
+  --certificate-identity-regexp '^https://github\.com/WYRE-AI/reusable-workflows/\.github/workflows/mcp-server-release\.yml@.+$' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-github-workflow-repository WYRE-AI/alga-psa-mcp \
+  --certificate-github-workflow-ref refs/heads/main \
+  --certificate-github-workflow-trigger push
+```
+
+Deploy by the `@sha256:...` digest, not a tag. Each release's workflow summary
+prints the digest and this command with the values filled in.

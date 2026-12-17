@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docker base image pinned by digest; CI runs on Node 22 and 24 with
   `npm ci --ignore-scripts`; the release workflow uses the current reusable pipeline
   with a HIGH/CRITICAL vulnerability gate and runs on every push to `main`.
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
 
 ### Removed
 
